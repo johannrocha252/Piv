@@ -34,6 +34,18 @@ button{font-family:inherit}
 #piv-fale-conosco-743a3a4c7e38ea598365 .bricks--component-button,
 #forms-lps-piv-baixar-ficha-tecnica-b47da5a58d237b3eab70 button[type="submit"],
 #forms-lps-piv-baixar-ficha-tecnica-b47da5a58d237b3eab70 .bricks--component-button{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.2!important;padding-top:0!important;padding-bottom:0!important;min-height:56px;box-sizing:border-box}
+/* Menu no celular: logo e botão na primeira linha, links em uma linha rolável */
+@media (max-width:700px){
+.pi-nav{padding:10px 16px!important;gap:6px 12px!important;flex-wrap:wrap!important;align-items:center!important}
+.pi-brand{order:1;flex:1 1 auto;min-width:0}
+.pi-brand img{height:40px!important}
+.pi-ctas{order:2;flex:0 0 auto}
+.pi-entrar{display:none!important}
+.pi-ctas a{padding:11px 14px!important;font-size:13px!important;white-space:nowrap}
+.pi-links{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto;gap:4px 18px!important;font-size:14px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid #F4E0C5;margin:0 -16px;padding:0 16px}
+.pi-links::-webkit-scrollbar{display:none}
+.pi-links a{white-space:nowrap;padding:12px 0!important}
+}
 </style>
 </head>
 <body>
