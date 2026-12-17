@@ -1,0 +1,52 @@
+SITE PIV.APP.BR — Planejamento Inteligente para Varejo
+Pacote de produção gerado em 17/12/2026
+
+COMO PUBLICAR
+1. Envie TODO o conteúdo desta pasta para a raiz do domínio piv.app.br
+   (ex.: public_html/), mantendo as pastas assets/ e vendor/.
+2. A hospedagem precisa de PHP 7.4 ou superior com a função mail() ativa
+   (padrão na maioria das hospedagens compartilhadas: Locaweb, HostGator, KingHost etc.).
+3. Ative o certificado SSL (HTTPS) do domínio. O .htaccess já redireciona para HTTPS.
+4. Teste: preencha os dois formulários (Agendar demonstração e Baixar ficha técnica)
+   e confira a chegada dos e-mails.
+
+ARQUIVOS
+index.html ............ página do site
+app.js ................ conteúdo e interações do site
+config.js ............. endereço de envio dos formulários e links (Privacidade, Termos)
+privacidade.html ...... Política de Privacidade (minuta)
+termos.html ........... Termos de uso (minuta)
+enviar-lead.php ....... envia por e-mail os dados de quem preenche os formulários
+ficha-tecnica.pdf ..... folder liberado após o cadastro (pode ser substituído, mesmo nome)
+assets/ ............... logos, vídeos e imagens
+vendor/ ............... biblioteca React 18.3.1 (licença MIT), hospedada junto do site
+.htaccess ............. HTTPS, tipos de arquivo e cache (servidores Apache)
+
+E-MAIL DOS FORMULÁRIOS
+- Destinatários (definidos só no servidor, em enviar-lead.php):
+  comercial@alfaerp.com.br e fabio.pereira@alfaerp.com.br
+- Remetente: nao-responda@piv.app.br. Crie essa conta (ou altere $REMETENTE para um
+  e-mail existente do domínio). O "Responder" do e-mail vai direto para o lead.
+- Para evitar que caia no spam, configure SPF e DKIM do domínio piv.app.br na hospedagem.
+- Se a hospedagem não tiver mail(), troque o envio por SMTP (ex.: PHPMailer) mantendo
+  o mesmo arquivo; o site só espera a resposta {"ok": true}.
+- Proteções incluídas: campo-isca contra robôs, limite de 1 envio a cada 20 s por IP,
+  validação de nome e e-mail.
+
+PENDÊNCIAS ANTES DE DIVULGAR
+- O botão "Entrar" do menu está inativo (aparece apagado, sem link) até o acesso ao sistema existir.
+- privacidade.html e termos.html são MINUTAS para revisão do jurídico. Preencher:
+  [DATA DA PUBLICAÇÃO], [CONFIRMAR PRAZO DE RETENÇÃO] e [CONFIRMAR FORO].
+  Encarregado (DPO): Fabio Rogerio Pereira, fabio.pereira@alfaerp.com.br. Conferir CNPJ e endereço da ALFA.
+
+OBSERVAÇÕES
+- O site carrega a fonte Inter do Google Fonts.
+- Hospedagem sem PHP (ex.: Netlify, Vercel, S3): publique os arquivos estáticos e
+  aponte leadEndpoint, em config.js, para uma função/serviço que receba o mesmo JSON.
+
+ATUALIZAÇÃO 17/12/2026 (formulários no RD Station)
+- Os dois formulários (Agendar demonstração e Baixar ficha técnica) agora usam o embed do RD Station
+  "piv-fale-conosco" (definido no início do app.js). enviar-lead.php e leadEndpoint não são mais usados
+  e podem ser removidos da publicação. Não precisa de PHP.
+- Pendente no RD: definir a ação após o envio (mensagem de sucesso ou redirecionamento) e um fluxo de
+  automação que avise comercial@alfaerp.com.br e fabio.pereira@alfaerp.com.br.
