@@ -50,3 +50,8 @@ ATUALIZAÇÃO 17/12/2026 (formulários no RD Station)
   e podem ser removidos da publicação. Não precisa de PHP.
 - Pendente no RD: definir a ação após o envio (mensagem de sucesso ou redirecionamento) e um fluxo de
   automação que avise comercial@alfaerp.com.br e fabio.pereira@alfaerp.com.br.
+
+PÁGINAS DE OBRIGADO
+- obrigado-demonstracao.html: use como página de agradecimento do formulário piv-fale-conosco (Agendar demonstração).
+- obrigado-ficha.html: use como página de agradecimento do formulário de baixar a ficha técnica (tem o botão de download do PDF).
+- No RD, em cada formulário, configure a ação após o envio como redirecionamento para a página correspondente.
